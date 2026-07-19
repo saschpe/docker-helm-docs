@@ -8,7 +8,7 @@ SCRIPT_DIR=$(cd -- "$(dirname -- "${0}")" && pwd)
 
 # Default values
 DEFAULT_BASE=$(grep base= "${SCRIPT_DIR}/../Dockerfile" | cut -d"=" -f2)
-DEFAULT_TOOL=`(command -v docker || command -v podman) | grep -o '[^/]*$'`
+DEFAULT_TOOL=$( (command -v docker || command -v podman) | grep -o '[^/]*$')
 DEFAULT_PLATFORMS="linux/amd64,linux/arm64"
 
 # Functions
@@ -16,7 +16,9 @@ usage() {
   printf "Usage: %s [OPTIONS]\n" "${0}"
   printf "Options:\n"
   printf "  --base VERSION  (default: %s)\n" "${DEFAULT_BASE}"
+  printf "  --docker        (optional, build with Docker)"
   printf "  --platforms     (default: %s)\n" "${DEFAULT_PLATFORMS}"
+  printf "  --podman        (optional, build with Podman)"
   printf "  --push          (optional, upload images to Docker Hub)\n"
   printf "  --verbose       (optional)\n"
   exit 1
