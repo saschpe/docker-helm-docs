@@ -13,7 +13,7 @@
 ARG base=1.14.2
 
 FROM jnorwood/helm-docs:v${base}
-LABEL maintainer="Sascha Peilicke <sascha@peilicke.de"
+LABEL maintainer="Sascha Peilicke <sascha@peilicke.de>"
 LABEL description="helm-docs and Git"
 
 RUN apk add git
